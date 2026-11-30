@@ -49,6 +49,18 @@
     .hero-sub-label{font-family:'Cinzel',serif;font-size:17px;color:var(--gold);letter-spacing:0.1em;margin-bottom:20px;opacity:0;animation:fadeUp .9s ease .35s forwards}
     .hero-desc{font-size:clamp(16px,2vw,20px);color:var(--text);line-height:1.85;max-width:540px;margin:0 auto 40px;font-style:italic;opacity:0;animation:fadeUp 1s ease .5s forwards}
     .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:18px;opacity:0;animation:fadeUp 1s ease .65s forwards}
+    .start-free{max-width:560px;margin:0 auto 18px;opacity:0;animation:fadeUp 1s ease .65s forwards}
+    .start-free-title{font-family:'Cinzel',serif;font-size:19px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold-l);margin:0;line-height:1.35}
+    .start-free-sub{font-size:17px;color:var(--muted);margin:6px 0 16px}
+    .where-row{display:flex;gap:14px 26px;justify-content:center;flex-wrap:wrap}
+    .where-opt{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;min-width:200px}
+    .where-badge{display:block;padding:10px;line-height:0}
+    .where-badge img{display:block;height:50px;width:auto}
+    .where-btn{display:flex;align-items:center;justify-content:center;height:50px;margin:10px 0;padding:0 22px;border:1px solid var(--gold-b);border-radius:8px;background:var(--gold-f);color:var(--gold-l);font-family:'Cinzel',serif;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;white-space:nowrap;transition:all .25s}
+    .where-web:hover .where-btn{background:rgba(176,138,78,0.22);border-color:rgba(176,138,78,0.5)}
+    .where-cap{font-size:16px;color:var(--muted)}
+    .where-one{font-size:17px;line-height:1.55;color:var(--muted);margin:18px auto 0;max-width:440px}
+    html.on-ios .where-ios{order:-1} html:not(.on-ios) .where-web{order:-1}
     .hero-note{font-family:'Cinzel',serif;font-size:12px;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;opacity:0;animation:fadeIn 1s ease .9s forwards}
     .hero-stats{display:flex;justify-content:center;gap:48px;margin-top:48px;flex-wrap:wrap;opacity:0;animation:fadeIn 1s ease 1s forwards}
     .stat-num{font-family:'Cinzel',serif;font-size:34px;font-weight:700;color:var(--gold);display:block;line-height:1}
@@ -221,7 +233,7 @@
   <nav>
     <a href="index.html" class="nav-home">Elora Radiance Co.</a>
     <a href="https://armed.eloraradiance.com" class="nav-signin">Sign in</a>
-    <a href="https://buy.stripe.com/aFa6oGajy3Xo2ijfMf57W0f" target="_blank" rel="noopener" class="nav-cta">Get Access<span class="nav-cta-extra"> · $39.99</span></a>
+    <a href="#pricing" class="nav-cta">Get Access<span class="nav-cta-extra"> · $39.99</span></a>
     <button class="nav-ham" aria-label="Menu"><span></span><span></span><span></span></button>
     <nav class="nav-menu">
       <span class="m-lbl">Your Account</span>
@@ -238,18 +250,30 @@
     </nav>
   </nav>
 
+<script>(function(){var u=navigator.userAgent||'';if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))document.documentElement.className+=' on-ios'})()</script>
   <section class="hero">
     <img src="assets/armed-anchored-icon.png" alt="Armed & Anchored" class="hero-icon"/>
     <p class="hero-eyebrow">Elora Radiance Co. · Spiritual Warfare</p>
     <h1 class="hero-title">Armed &amp; <span>Anchored</span></h1>
     <p class="hero-sub-label">Spiritual Warfare Training Journal</p>
     <p class="hero-desc">Your personal war room. 26 weapons of the believer, a five-minute Daily Drill, and an Under Attack button for the moment it hits.</p>
-    <div class="hero-btns">
-      <a href="https://buy.stripe.com/aFa6oGajy3Xo2ijfMf57W0f" target="_blank" class="btn-p">⚔️ Get Access — $39.99</a>
-      <a href="https://armed.eloraradiance.com" class="btn-s">🛡️ Start Free: The Armor of God</a>
+    <div class="start-free">
+      <p class="start-free-title">Start with one weapon free</p>
+      <p class="start-free-sub">Choose where you want to use it</p>
+      <div class="where-row">
+        <a class="where-opt where-ios" href="https://apps.apple.com/app/armed-anchored/id6838373927" target="_blank" rel="noopener" aria-label="Download Armed &amp; Anchored on the App Store">
+          <span class="where-badge"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="150" height="50"></span>
+          <span class="where-cap">iPhone and iPad app</span>
+        </a>
+        <a class="where-opt where-web" href="https://armed.eloraradiance.com">
+          <span class="where-btn">🌐 Use it in your browser</span>
+          <span class="where-cap">Any phone, tablet or computer</span>
+        </a>
+      </div>
+      <p class="where-one">One account works everywhere. Unlock it once and it opens on the web and in the app.</p>
     </div>
-    <p class="hero-note">Try one complete weapon free · $39.99 one-time unlocks all 26 · No subscription</p>
-    <div class="store-soon" style="margin:18px auto 0;max-width:520px;text-align:center;"><a href="https://apps.apple.com/app/armed-anchored/id6838373927" target="_blank" rel="noopener" aria-label="Download Armed &amp; Anchored on the App Store" style="display:inline-block;padding:10px;line-height:0;"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="150" height="50" style="display:block;height:50px;width:auto;"></a><p style="font-size:16px;line-height:1.6;margin:4px 0 0;opacity:.82;">For iPhone and iPad. Sign in with the same account and everything is there. Google Play is coming soon.</p></div>
+    <p class="hero-note">No card needed · $39.99 one-time unlocks all 26 weapons · No subscription</p>
+    <p class="hero-signin" style="margin-top:10px"><a href="#pricing">See prices ↓</a></p>
     <p class="hero-note giving-note" style="margin-top:10px">🤲 <span data-giving-line>10% of net sales is given to ministry.</span><span data-giving-total></span></p>
     <p class="hero-signin">Already have an account? <a href="https://armed.eloraradiance.com">Sign in →</a></p>
     <div class="hero-stats">
@@ -372,7 +396,7 @@
       <div class="price-card reveal">
         <div class="price-amt">$39.99</div>
         <div class="price-type">One-Time Payment</div>
-        <div class="price-note">Full access forever. All 26 weapons. No subscription.</div>
+        <div class="price-note">Full access forever. All 26 weapons. No subscription.<br>Opens the web app and the iPhone and iPad app. Sign in with the email you pay with.</div>
         <ul class="price-features">
           <li>All 26 weapons unlocked</li>
           <li>Daily Drill and Under Attack</li>
