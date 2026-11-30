@@ -60,13 +60,16 @@
       font-weight: 600; letter-spacing: 0.22em;
       color: var(--ink); text-decoration: none; text-transform: uppercase;
     }
-    .nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
+    .nav-links { display: flex; gap: 6px; list-style: none; align-items: center; flex-wrap: nowrap; margin: 0; padding: 0; }
     .nav-links a {
-      font-family: 'Cinzel', serif; font-size: 12px;
-      letter-spacing: 0.16em; color: var(--ink-ll);
-      text-decoration: none; text-transform: uppercase; transition: color .2s;
+      display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 11px;
+      font-family: 'Cinzel', serif; font-size: 12px; font-weight: 600; line-height: 1; white-space: nowrap;
+      letter-spacing: 0.1em; color: var(--ink-l, var(--ink-ll));
+      border: 1px solid rgba(176,138,78,0.4); border-radius: 6px; background: rgba(255,255,255,0.35);
+      text-decoration: none; text-transform: uppercase; transition: all .2s;
     }
-    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover, .nav-links a:focus-visible { background: var(--navy); color: var(--cream); border-color: var(--navy); }
+    .nav-logo { white-space: nowrap; }
     .nav-cta {
       background: var(--navy) !important; color: var(--cream) !important;
       padding: 9px 22px; border-radius: 5px;
@@ -416,12 +419,18 @@
     .nav-ham.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
     .nav-ham.open span:nth-child(2) { opacity:0; }
     .nav-ham.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
-    .nav-menu { display:none; position:fixed; top:53px; left:0; right:0; background:rgba(242,237,228,0.98); border-bottom:1px solid var(--parchment-dd); padding:8px 0 20px; flex-direction:column; z-index:899; box-shadow:0 8px 24px rgba(0,0,0,0.08); }
+    .nav-menu { display:none; position:fixed; top:53px; left:0; right:0; max-height:calc(100vh - 53px); max-height:calc(100dvh - 53px); overflow-y:auto; -webkit-overflow-scrolling:touch; background:rgba(242,237,228,0.98); border-bottom:1px solid var(--parchment-dd); padding:8px 0 20px; flex-direction:column; z-index:899; box-shadow:0 8px 24px rgba(0,0,0,0.08); }
     .nav-menu.open { display:flex; }
     .nav-menu a { font-family:'Cinzel',serif; font-size:13px; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink-ll); text-decoration:none; padding:14px 24px; border-bottom:1px solid rgba(0,0,0,0.06); transition:color .2s; }
     .nav-menu a:hover { color:var(--gold); }
     .nav-menu a:last-child { border-bottom:none; }
     .m-label { font-family:'Cinzel',serif; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:var(--taupe); padding:14px 24px 4px; display:block; }
+    /* The ten menu buttons need about 1,310px in one row. Narrower than that (most tablets), use the menu button. */
+    @media(max-width:1480px) { nav { padding:14px 28px; } }
+    @media(max-width:1319px) {
+      .nav-links { display:none !important; }
+      .nav-ham { display:flex !important; }
+    }
     @media(max-width:768px) {
       .nav-links { display:none !important; }
       .nav-ham { display:flex !important; }
@@ -492,10 +501,12 @@
     <ul class="nav-links">
       <li><a href="#apps">Apps</a></li>
       <li><a href="armed-anchored.html">Armed &amp; Anchored</a></li>
-      <li><a href="anchored-steps.html">Anchored Steps Y1</a></li>
-      <li><a href="anchored-steps-2.html">Anchored Steps Y2</a></li>
-      <li><a href="red-letters.html">The Red Letters</a></li>
-      <li><a href="anchored-library.html">Library · $79.99</a></li>
+      <li><a href="anchored-steps.html">Steps Y1</a></li>
+      <li><a href="anchored-steps-2.html">Steps Y2</a></li>
+      <li><a href="red-letters.html">Red Letters</a></li>
+      <li><a href="anchored-verse.html">Verse</a></li>
+      <li><a href="the-living-planner.html">Planner</a></li>
+      <li><a href="anchored-library.html">Library</a></li>
       <li><a href="all-access.html">All-Access</a></li>
       <li><a href="#about">About</a></li>
     </ul>
@@ -509,7 +520,11 @@
       <a href="anchored-steps.html">⚓ Anchored Steps Year 1</a>
       <a href="anchored-steps-2.html">⚓ Anchored Steps Year 2</a>
       <a href="red-letters.html">✦ The Red Letters</a>
+      <a href="anchored-verse.html">⚓ Anchored Verse</a>
+      <a href="the-living-planner.html">📓 The Living Planner</a>
+      <span class="m-label">Bundles</span>
       <a href="anchored-library.html">📚 Anchored Library · All 3</a>
+      <a href="all-access.html">✦ All-Access · Everything</a>
     </nav>
   </nav>
 
