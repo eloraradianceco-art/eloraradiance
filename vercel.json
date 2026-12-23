@@ -16,6 +16,21 @@
       "permanent": true
     },
     {
+      "source": "/anchored-together",
+      "destination": "/anchored-together.html",
+      "permanent": true
+    },
+    {
+      "source": "/together",
+      "destination": "/anchored-together.html",
+      "permanent": true
+    },
+    {
+      "source": "/marriage",
+      "destination": "/anchored-together.html",
+      "permanent": true
+    },
+    {
       "source": "/red-letters",
       "destination": "/red-letters.html",
       "permanent": true
